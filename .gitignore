@@ -1,0 +1,20 @@
+# Build outputs
+target/
+installer/
+*.class
+
+# IDE and Editor configs
+.idea/
+*.iml
+.vscode/
+.settings/
+.project
+.classpath
+.factorypath
+
+# Environment & Credentials
+src/main/resources/db.properties
+
+# Log files
+*.log
+
