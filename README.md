@@ -294,25 +294,3 @@ You can run all 14 tests programmatically at any time:
   ```
 
 ---
-
-## 9. Academic Viva & Demonstration Talking Points
-
-When presenting this project to faculty members, highlight the following design decisions:
-
-1. **Model-View-Controller (MVC) Separation**:
-   * **Model** (`com.campus.lostfound.model`): Encapsulates entity state and validation rules.
-   * **View** (`com.campus.lostfound.ui`): Pure Java Swing components presenting information cleanly without direct SQL queries.
-   * **Controller / DAO / Service** (`com.campus.lostfound.dao`, `service`): Isolates database communication, transaction boundaries, and business logic.
-2. **Object-Oriented Programming (OOP) Principles**:
-   * **Encapsulation**: Private fields accessed through public getters and setters with validation.
-   * **Polymorphism**: Standardized `JComponent` rendering and custom `DefaultTableCellRenderer` implementations.
-   * **Single Responsibility Principle**: Separate DAOs handle distinct database tables.
-3. **Database Security & Injection Prevention**:
-   * All dynamic SQL queries utilize `java.sql.PreparedStatement` with parameterized placeholders (`?`). String concatenation is strictly prohibited.
-4. **Password Cryptography**:
-   * Passwords are never stored in plaintext. Passwords are salted and hashed using `jBCrypt` (12 rounds of Key Stretching).
-5. **ACID Transactions in Claim Verification**:
-   * Approving a claim requires updating both the `claims` table and the `items` table atomically. By setting `connection.setAutoCommit(false)`, the application ensures that either both records update successfully, or both rollback in case of an error.
-6. **Relational Integrity & Foreign Keys**:
-   * Foreign keys link `items.reported_by` to `users.user_id` and `claims.item_id` to `items.item_id` with `ON DELETE CASCADE` to prevent orphaned child records.
-
