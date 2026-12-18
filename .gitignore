@@ -17,4 +17,4 @@ src/main/resources/db.properties
 
 # Log files
 *.log
-
+project-documentation/

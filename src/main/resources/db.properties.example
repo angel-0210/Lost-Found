@@ -1,10 +1,5 @@
-# =====================================================================
-# Campus Lost & Found Management System - Database Configuration
-# Copy this file to 'db.properties' in the same directory and update
-# the username and password to match your local MySQL configuration.
-# =====================================================================
 
-db.url=jdbc:mysql://localhost:3306/campus_lost_found?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC&characterEncoding=UTF-8
-db.user=root
-db.password=root
+db.url=url
+db.user=yourusername
+db.password=yourpassword
 
